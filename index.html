@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102c25">
+  <meta name="description" content="LuxeJwells — timeless jewellery, thoughtfully crafted. Explore our premium collection.">
+  <title>LuxeJwells | Timeless Elegance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--green:#102c25;--green2:#1b4035;--gold:#c9a45c;--gold2:#e5cf9c;--cream:#f8f5ee;--ink:#1e2924;--muted:#737b73;--white:#fff;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.65}
+    a{text-decoration:none;color:inherit}
+    img{display:block;width:100%;height:100%;object-fit:cover}
+    button{font:inherit}
+    .container{width:min(1160px,90%);margin:auto}
+    .topbar{background:#0a211c;color:#e8dfc9;text-align:center;padding:8px 15px;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+    header{height:82px;background:rgba(16,44,37,.97);color:white;position:sticky;top:0;z-index:50;border-bottom:1px solid rgba(201,164,92,.25);backdrop-filter:blur(12px)}
+    .nav{height:100%;display:flex;align-items:center;justify-content:space-between}
+    .brand{font:600 27px var(--serif);letter-spacing:1px;color:var(--gold2)}
+    .brand span{font:500 10px var(--sans);display:block;letter-spacing:5px;text-align:center;color:#eee4d1;margin-top:-4px}
+    .nav-links{display:flex;gap:28px;align-items:center;font-size:13px;color:#f4f0e8}
+    .nav-links a{transition:.25s}
+    .nav-links a:hover{color:var(--gold2)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 21px;background:var(--gold);color:#17271f;border:1px solid var(--gold);font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;transition:.3s;cursor:pointer}
+    .nav-cta:hover,.btn:hover{background:transparent;color:var(--gold2);transform:translateY(-2px)}
+    .menu-btn{display:none;background:none;border:0;color:white;font-size:27px;cursor:pointer}
+    .hero{min-height:690px;background:linear-gradient(90deg,rgba(7,25,20,.86) 0%,rgba(7,25,20,.58) 48%,rgba(7,25,20,.08) 100%),url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=2000&q=85') center/cover;display:flex;align-items:center;color:white;position:relative}
+    .hero-content{max-width:650px;padding:100px 0}
+    .eyebrow{color:var(--gold2);font-size:11px;letter-spacing:4px;text-transform:uppercase;font-weight:700;margin-bottom:20px}
+    h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15}
+    h1{font-size:clamp(48px,7vw,82px);margin-bottom:22px}
+    h1 em{color:var(--gold2);font-style:normal}
+    .hero p{max-width:480px;color:#e5e3dc;font-size:16px;margin-bottom:32px}
+    .hero-note{display:flex;align-items:center;gap:13px;margin-top:54px;color:#eee4d1;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+    .hero-note:before{content:"";width:48px;height:1px;background:var(--gold)}
+    .section{padding:105px 0}
+    .section-head{text-align:center;max-width:650px;margin:0 auto 50px}
+    .section-head .eyebrow{color:#a77d36}
+    h2{font-size:clamp(34px,4vw,49px);color:var(--green);margin-bottom:16px}
+    .section-head p,.muted{color:var(--muted)}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center}
+    .about-image{height:570px;position:relative;padding:0 35px 35px 0}
+    .about-image:after{content:"";position:absolute;right:0;bottom:0;width:70%;height:75%;border:1px solid var(--gold);z-index:0}
+    .about-image img{position:relative;z-index:1}
+    .about-copy .eyebrow{color:#a77d36}
+    .about-copy h2{margin-bottom:23px}
+    .about-copy p{color:var(--muted);margin-bottom:18px}
+    .signature{font:italic 24px var(--serif);color:#98753d;margin-top:25px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:35px;padding-top:25px;border-top:1px solid #e2d9c8}
+    .stat strong{font:500 28px var(--serif);color:var(--green);display:block}
+    .stat span{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+    .services{background:var(--green);color:white}
+    .services .section-head h2{color:white}
+    .services .section-head p{color:#c6d0c9}
+    .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .service-card{padding:35px 28px;border:1px solid rgba(229,207,156,.28);transition:.35s}
+    .service-card:hover{background:#1b4035;transform:translateY(-7px);border-color:var(--gold)}
+    .service-icon{font-size:28px;color:var(--gold2);margin-bottom:22px}
+    .service-card h3{font-size:23px;margin-bottom:12px;color:#fff}
+    .service-card p{color:#c6d0c9;font-size:14px}
+    .collection{background:#f1ede4}
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .gallery-item{height:390px;position:relative;overflow:hidden;background:#ddd}
+    .gallery-item img{transition:transform .7s}
+    .gallery-item:hover img{transform:scale(1.07)}
+    .gallery-label{position:absolute;left:18px;right:18px;bottom:18px;padding:15px 18px;background:rgba(16,44,37,.88);color:white;display:flex;justify-content:space-between;align-items:center}
+    .gallery-label span:first-child{font:20px var(--serif)}
+    .gallery-label span:last-child{font-size:10px;letter-spacing:1px;color:var(--gold2);text-transform:uppercase}
+    .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .review{background:white;padding:32px 28px;border:1px solid #eee7d9;box-shadow:0 12px 35px rgba(25,38,30,.04)}
+    .stars{color:#b78a3c;letter-spacing:3px;margin-bottom:18px}
+    .review p{color:#626b64;font-size:14px;margin-bottom:25px}
+    .reviewer{display:flex;align-items:center;gap:12px}
+    .avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#e9dfca;color:var(--green);font:18px var(--serif)}
+    .reviewer strong{display:block;font-size:13px}
+    .reviewer small{color:var(--muted);font-size:11px}
+    .contact{background:var(--green);color:white}
+    .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px}
+    .contact h2{color:white}
+    .contact-intro{color:#c6d0c9;margin:18px 0 35px}
+    .contact-detail{display:flex;gap:15px;margin:23px 0;color:#eee4d1}
+    .contact-detail b{display:block;color:var(--gold2);font-size:11px;letter-spacing:1px;text-transform:uppercase}
+    .contact-form{background:#f8f5ee;padding:35px;color:var(--ink)}
+    .contact-form h3{font-size:28px;color:var(--green);margin-bottom:22px}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .field{margin-bottom:16px}
+    .field label{display:block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px;color:#687168}
+    .field input,.field textarea,.field select{width:100%;padding:13px 14px;border:1px solid #ddd5c6;background:white;font:14px var(--sans);outline:none}
+    .field input:focus,.field textarea:focus{border-color:var(--gold)}
+    .field textarea{min-height:110px;resize:vertical}
+    .contact-form .btn{width:100%}
+    footer{background:#091e19;color:#b9c2bb;padding:35px 0}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+    footer .brand{font-size:22px}
+    footer p{font-size:12px}
+    .footer-links{display:flex;gap:18px;font-size:12px}
+    .whatsapp{position:fixed;right:23px;bottom:23px;width:58px;height:58px;border-radius:50%;background:#20c66b;color:white;display:grid;place-items:center;font-size:27px;z-index:60;box-shadow:0 8px 25px #0003;transition:.25s}
+    .whatsapp:hover{transform:scale(1.09)}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    @media(max-width:850px){
+      .nav-links{gap:15px}.nav-cta{padding:10px 13px}
+      .about-grid,.contact-grid{gap:40px}
+      .gallery-item{height:320px}
+    }
+    @media(max-width:700px){
+      header{height:72px}.menu-btn{display:block}
+      .nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:var(--green);padding:22px 5%;flex-direction:column;align-items:flex-start;border-top:1px solid #ffffff22}
+      .nav-links.open{display:flex}.nav-cta{display:none}
+      .hero{min-height:620px;background-position:60% center}
+      .hero-content{padding:80px 0}.hero p{font-size:14px}
+      .section{padding:75px 0}
+      .about-grid,.contact-grid{grid-template-columns:1fr}
+      .about-image{height:420px;max-width:480px}
+      .service-grid,.gallery-grid,.reviews-grid{grid-template-columns:1fr 1fr}
+      .gallery-item{height:300px}
+      .contact-grid{gap:35px}
+    }
+    @media(max-width:480px){
+      .topbar{font-size:9px;letter-spacing:1px}
+      .brand{font-size:23px}
+      .service-grid,.gallery-grid,.reviews-grid{grid-template-columns:1fr}
+      .gallery-item{height:390px}
+      .form-row{grid-template-columns:1fr;gap:0}
+      .contact-form{padding:25px 20px}
+      .stats{gap:8px}.stat strong{font-size:23px}.stat span{font-size:9px}
+      .footer-inner{justify-content:center;text-align:center}
+      .footer-links{justify-content:center;flex-wrap:wrap}
+      .whatsapp{width:54px;height:54px;right:16px;bottom:16px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="topbar">A little sparkle, a lifetime of elegance · Discover the LuxeJwells collection</div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home">LUXEJWELLS<span>TIMELESS ELEGANCE</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a><a href="#about">About Us</a><a href="#services">Services</a>
+        <a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Enquire Now ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content reveal">
+          <div class="eyebrow">The art of fine jewellery</div>
+          <h1>Elegance that<br>lasts <em>forever.</em></h1>
+          <p>Discover thoughtfully selected jewellery that celebrates your story, your style and every unforgettable moment.</p>
+          <a class="btn" href="#gallery">Explore Collection <span>↗</span></a>
+          <div class="hero-note">Crafted to make every moment special</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-image reveal">
+          <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1000&q=85" alt="Elegant gold jewellery collection" loading="lazy">
+        </div>
+        <div class="about-copy reveal">
+          <div class="eyebrow">Our story</div>
+          <h2>Beauty in every little detail.</h2>
+          <p>At LuxeJwells, we believe jewellery is more than an accessory — it is a reflection of individuality, confidence and cherished memories.</p>
+          <p>Our collection is curated for those who appreciate timeless design, graceful details and a touch of everyday luxury. From meaningful gifts to statement pieces, find something that feels uniquely yours.</p>
+          <div class="signature">With love, LuxeJwells</div>
+          <div class="stats">
+            <div class="stat"><strong>01</strong><span>Personal style</span></div>
+            <div class="stat"><strong>02</strong><span>Timeless designs</span></div>
+            <div class="stat"><strong>03</strong><span>Careful service</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">The LuxeJwells experience</div>
+          <h2>Made for your moments.</h2>
+          <p>Thoughtful service from choosing the perfect piece to making it a memorable gift.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card reveal"><div class="service-icon">✧</div><h3>Curated Collection</h3><p>Explore elegant designs selected to complement your everyday style and special occasions.</p></article>
+          <article class="service-card reveal"><div class="service-icon">◇</div><h3>Personal Assistance</h3><p>Get friendly guidance to find a piece that matches your taste, occasion and budget.</p></article>
+          <article class="service-card reveal"><div class="service-icon">♧</div><h3>Gift Selection</h3><p>Make birthdays, anniversaries and celebrations more meaningful with a thoughtful gift.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section collection" id="gallery">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">A glimpse of our style</div>
+          <h2>The collection.</h2>
+          <p>Find the finishing touch for every look. Contact us for availability, details and pricing.</p>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85" alt="Gold necklace" loading="lazy"><div class="gallery-label"><span>Necklaces</span><span>Explore ↗</span></div></div>
+          <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=85" alt="Statement earrings" loading="lazy"><div class="gallery-label"><span>Earrings</span><span>Explore ↗</span></div></div>
+          <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=85" alt="Elegant ring" loading="lazy"><div class="gallery-label"><span>Rings</span><span>Explore ↗</span></div></div>
+          <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=85" alt="Gold bracelet" loading="lazy"><div class="gallery-label"><span>Bracelets</span><span>Explore ↗</span></div></div>
+          <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85" alt="Luxury jewellery detail" loading="lazy"><div class="gallery-label"><span>Daily Elegance</span><span>Explore ↗</span></div></div>
+          <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=85" alt="Jewellery gift inspiration" loading="lazy"><div class="gallery-label"><span>Gift Edit</span><span>Explore ↗</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Kind words</div>
+          <h2>Love from our customers.</h2>
+          <p>We value every customer and every experience. Replace these sample testimonials with genuine customer reviews.</p>
+        </div>
+        <div class="reviews-grid">
+          <article class="review reveal"><div class="stars">★★★★★</div><p>“Beautiful designs and a lovely experience. The collection feels elegant and thoughtfully selected.”</p><div class="reviewer"><div class="avatar">A</div><div><strong>Customer Name</strong><small>Verified customer</small></div></div></article>
+          <article class="review reveal"><div class="stars">★★★★★</div><p>“I found a lovely piece for a special occasion. The assistance was friendly and helpful.”</p><div class="reviewer"><div class="avatar">S</div><div><strong>Customer Name</strong><small>Verified customer</small></div></div></article>
+          <article class="review reveal"><div class="stars">★★★★★</div><p>“A graceful collection with something for different styles. Looking forward to shopping again.”</p><div class="reviewer"><div class="avatar">R</div><div><strong>Customer Name</strong><small>Verified customer</small></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container contact-grid">
+        <div class="reveal">
+          <div class="eyebrow">Get in touch</div>
+          <h2>Let's find your perfect piece.</h2>
+          <p class="contact-intro">Have a question, need help choosing a gift or want to know more about a design? We'd love to hear from you.</p>
+          <div class="contact-detail"><span>✉</span><div><b>Email</b>your-email@example.com</div></div>
+          <div class="contact-detail"><span>☎</span><div><b>Phone / WhatsApp</b>+91 77448 90799</div></div>
+          <div class="contact-detail"><span>⌖</span><div><b>Location</b>Your City, India</div></div>
+          <p style="font-size:12px;color:#c6d0c9;margin-top:30px">Update the sample contact details with your real business information before publishing.</p>
+        </div>
+        <form class="contact-form reveal" id="contactForm">
+          <h3>Send an enquiry</h3>
+          <div class="form-row">
+            <div class="field"><label for="name">Your name</label><input id="name" name="name" placeholder="Enter your name" required></div>
+            <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" placeholder="Your phone number" required></div>
+          </div>
+          <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com"></div>
+          <div class="field"><label for="interest">I'm interested in</label><select id="interest" name="interest"><option>General enquiry</option><option>Necklaces</option><option>Earrings</option><option>Rings</option><option>Bracelets</option><option>Gift selection</option></select></div>
+          <div class="field"><label for="message">Your message</label><textarea id="message" name="message" placeholder="Tell us what you're looking for..."></textarea></div>
+          <button class="btn" type="submit">Send via WhatsApp ↗</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="brand" href="#home">LUXEJWELLS<span>TIMELESS ELEGANCE</span></a>
+      <p>© <span id="year"></span> LuxeJwells. All rights reserved.</p>
+      <div class="footer-links"><a href="#about">About</a><a href="#gallery">Collection</a><a href="#contact">Contact</a></div>
+    </div>
+  </footer>
+
+  <!-- Replace the number below with your WhatsApp number, including country code, without + or spaces. -->
+  <a class="whatsapp" href="https://wa.me/917744890799?text=Hello%20LuxeJwells%2C%20I%20would%20like%20to%20know%20more." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">☏</a>
+
+  <script>
+    // Mobile navigation
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      menuBtn.textContent = isOpen ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
